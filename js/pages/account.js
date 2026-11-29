@@ -1,7 +1,4 @@
-/**
- * account.js — Page « Mon compte » : connexion, inscription, historique des
- * commandes et favoris.
- */
+
 (function () {
   'use strict';
   const MCS = window.MCS;
@@ -45,6 +42,46 @@
 
     // Retour à la page d'origine après la connexion (ex. la commande)
     const goNext = () => window.location.assign(safeNext(getParam('next')));
+
+    /* --- Mot de passe oublié --- */
+    const showForgot = (visible) => {
+      $('#form-login').hidden = visible;
+      $('#form-forgot').hidden = !visible;
+      if (visible) {
+        $('#forgot-email').value = $('#login-email').value.trim();
+        setMessage('#forgot-message', '');
+        $('#forgot-email').focus();
+      }
+    };
+    $('#btn-forgot').addEventListener('click', () => showForgot(true));
+    $('#btn-back-login').addEventListener('click', () => showForgot(false));
+    // Passer d'un onglet à l'autre referme le formulaire « oublié »
+    ['#tab-login', '#tab-signup'].forEach((id) => $(id).addEventListener('click', () => { $('#form-forgot').hidden = true; }));
+
+    $('#form-forgot').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const email = $('#forgot-email').value.trim();
+      if (!EMAIL.test(email)) {
+        setMessage('#forgot-message', 'Saisissez une adresse courriel valide.');
+        return;
+      }
+      setBusy(form, true);
+      setMessage('#forgot-message', '');
+      try {
+        await MCS.data.requestPasswordReset(email);
+        // Message volontairement identique que le compte existe ou non (pas de fuite d'information)
+        setMessage('#forgot-message', 'Si un compte existe avec ce courriel, un lien de réinitialisation vient d\'être envoyé. Pensez à vérifier vos courriels indésirables.', 'success');
+      } catch (error) {
+        setMessage('#forgot-message', error.message);
+      }
+      setBusy(form, false);
+    });
+
+    // Lien de réinitialisation expiré ou invalide
+    if (MCS.data.recovery.expired) {
+      setMessage('#login-message', 'Ce lien de réinitialisation est invalide ou a expiré. Utilisez « Mot de passe oublié ? » pour en recevoir un nouveau.');
+    }
 
     $('#form-login').addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -93,6 +130,40 @@
         }
       } catch (error) {
         setMessage('#signup-message', error.message);
+        setBusy(form, false);
+      }
+      return undefined;
+    });
+  }
+
+  /* ----------------------------- Nouveau mot de passe (lien reçu par courriel) ----------------------------- */
+
+  function showReset() {
+    $('#auth-section').hidden = false;
+    document.querySelector('#auth-section .tabs').hidden = true;
+    $('#form-login').hidden = true;
+    $('#form-signup').hidden = true;
+    $('#form-reset').hidden = false;
+
+    $('#form-reset').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const password = $('#reset-password').value;
+      const confirm = $('#reset-confirm').value;
+      if (password.length < MIN_PASSWORD) {
+        return setMessage('#reset-message', `Le mot de passe doit contenir au moins ${MIN_PASSWORD} caractères.`);
+      }
+      if (password !== confirm) return setMessage('#reset-message', 'Les mots de passe ne correspondent pas.');
+
+      setBusy(form, true);
+      setMessage('#reset-message', '');
+      try {
+        await MCS.data.updatePassword(password);
+        setMessage('#reset-message', 'Mot de passe modifié. Redirection…', 'success');
+        // Adresse propre (sans le jeton), puis retour sur le compte : l'utilisateur est déjà connecté
+        window.setTimeout(() => window.location.replace('compte.html'), 1500);
+      } catch (error) {
+        setMessage('#reset-message', error.message);
         setBusy(form, false);
       }
       return undefined;
@@ -188,6 +259,8 @@
   /* ----------------------------- Démarrage ----------------------------- */
 
   MCS.boot(async (user) => {
-    if (user) showDashboard(user); else showAuth();
+    if (MCS.data.recovery.active && user) showReset();
+    else if (user) showDashboard(user);
+    else showAuth();
   });
 })();
