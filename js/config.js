@@ -1,18 +1,4 @@
-/**
- * config.js — Paramètres modifiables de la boutique.
- *
- * MODE DÉMONSTRATION (par défaut) : laissez SUPABASE_URL et SUPABASE_ANON_KEY
- * vides. Le site fonctionne immédiatement : les comptes, paniers et commandes
- * sont enregistrés dans le navigateur (localStorage).
- *
- * MODE SUPABASE : remplissez les deux valeurs (Supabase > Project Settings > API)
- * après avoir exécuté sql/schema.sql. Les données sont alors enregistrées dans
- * la base de données, partagées entre appareils, et les commandes sont
- * calculées côté serveur.
- *
- * La clé « anon » est PUBLIQUE par conception : la sécurité repose sur les
- * politiques RLS de sql/schema.sql. N'utilisez JAMAIS la clé « service_role ».
- */
+
 window.MCS_CONFIG = {
   /* ----- Coordonnées de l'entreprise (affichées dans le pied de page et la page Contact) ----- */
   COMPANY: {
