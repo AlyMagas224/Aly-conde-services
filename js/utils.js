@@ -1,7 +1,4 @@
-/**
- * utils.js — Fonctions utilitaires réutilisables (DOM, formats, stockage, toasts).
- * Expose : MCS.utils
- */
+
 (function () {
   'use strict';
   const MCS = (window.MCS = window.MCS || {});
@@ -12,11 +9,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  /**
-   * Crée un élément. Le texte est inséré avec textContent (jamais innerHTML) :
-   * un nom de produit ou de client contenant du HTML s'affiche comme du texte
-   * brut, ce qui évite les failles XSS.
-   */
+ 
   function el(tag, className = '', text = '') {
     const node = document.createElement(tag);
     if (className) node.className = className;
