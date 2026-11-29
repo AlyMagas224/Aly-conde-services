@@ -6,6 +6,14 @@
   const { read, write, uid, formatMoney } = MCS.utils;
 
   const configured = Boolean(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY);
+
+  /*
+   * Retour depuis le lien « mot de passe oublié » : Supabase ajoute à l'adresse un fragment
+   * (#access_token=…&type=recovery, ou #error_code=otp_expired si le lien a expiré).
+   * On le lit tout de suite, avant que la bibliothèque ne nettoie l'adresse.
+   */
+  const urlParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+  const recovery = { active: urlParams.get('type') === 'recovery', expired: Boolean(urlParams.get('error_code')) };
   const SUPABASE_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
 
   /* ===========================================================================
@@ -30,6 +38,8 @@
       return 'Un compte existe déjà avec ce courriel.';
     }
     if (lower.includes('password should be at least')) return 'Le mot de passe doit contenir au moins 6 caractères.';
+    if (lower.includes('different from the old password')) return "Le nouveau mot de passe doit être différent de l'ancien.";
+    if (lower.includes('auth session missing')) return 'Le lien a expiré. Refaites une demande de réinitialisation.';
     if (lower.includes('rate limit') || lower.includes('too many')) return 'Trop de tentatives. Réessayez dans quelques minutes.';
     if (lower.includes('failed to fetch') || lower.includes('network')) return 'Connexion au serveur impossible. Vérifiez votre réseau.';
     return message || 'Une erreur est survenue.';
@@ -107,6 +117,14 @@
 
     async signOut() {
       try { localStorage.removeItem(KEYS.session); } catch { /* ignoré */ }
+    },
+
+    async requestPasswordReset() {
+      throw new Error("La réinitialisation par courriel n'est disponible qu'avec Supabase (le mode démonstration n'envoie aucun courriel).");
+    },
+
+    async updatePassword() {
+      throw new Error("La réinitialisation par courriel n'est disponible qu'avec Supabase.");
     },
 
     async getFavorites() {
@@ -281,6 +299,19 @@
       if (error) throw new Error(friendlyError(error));
     },
 
+    /** Envoie le courriel de réinitialisation ; le lien ramène l'utilisateur sur compte.html. */
+    async requestPasswordReset(email) {
+      const redirectTo = new URL('compte.html', window.location.href).href;
+      const { error } = await sb.auth.resetPasswordForEmail(email.trim(), { redirectTo });
+      if (error) throw new Error(friendlyError(error));
+    },
+
+    /** Enregistre le nouveau mot de passe (session de récupération ouverte par le lien). */
+    async updatePassword(password) {
+      const { error } = await sb.auth.updateUser({ password });
+      if (error) throw new Error(friendlyError(error));
+    },
+
     async getFavorites() {
       const user = await remote.getUser();
       if (!user) return [];
@@ -394,6 +425,7 @@
     Object.assign(data, adapter);
   }
 
+  data.recovery = recovery;
   data.ready = init();
   data.promoMessage = promoMessage;
   MCS.data = data;
