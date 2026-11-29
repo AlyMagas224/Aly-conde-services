@@ -1,20 +1,13 @@
-/* =============================================================================
- * pages.css — Mises en page propres à chaque page :
- *   accueil, boutique, fiche produit, panier, commande, compte, contact.
- * ========================================================================== */
 
-/* =============================================================================
- * ACCUEIL
- * ========================================================================== */
 
-/* L'élément mémorable : une esperluette géante qui déborde du bandeau */
+
 .hero {
   position: relative;
   overflow: hidden;
   color: #fff;
   /* Photo de fond (assets/hero.jpg) sous un dégradé teal : texte lisible à gauche, photo visible à droite */
   background:
-    linear-gradient(90deg, rgba(8, 48, 52, 0.94) 0%, rgba(8, 48, 52, 0.82) 45%, rgba(8, 48, 52, 0.35) 100%),
+    linear-gradient(90deg, rgba(8, 48, 52, 0.92) 0%, rgba(8, 48, 52, 0.75) 45%, rgba(8, 48, 52, 0.15) 100%),
     url("../assets/hero.jpg") center / cover no-repeat,
     var(--teal-dark);
 }
@@ -251,6 +244,7 @@
 }
 .auth-card .tabs { margin-bottom: 1.5rem; }
 .auth-intro { margin-bottom: 1rem; color: var(--muted); }
+.auth-forgot { margin-top: 1rem; text-align: center; font-size: 0.95rem; }
 
 .dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .dash-head p { color: var(--muted); }
