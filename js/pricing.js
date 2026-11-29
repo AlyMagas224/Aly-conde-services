@@ -1,16 +1,4 @@
-/**
- * pricing.js — Calcul du sous-total, du rabais, de la livraison, des taxes
- * et du total. Fonction PURE : mêmes entrées, mêmes sorties, aucun effet de bord.
- *
- * Tous les montants sont en CENTS (nombres entiers) pour éviter les erreurs
- * d'arrondi des nombres décimaux (0,1 + 0,2 ≠ 0,3 en JavaScript).
- *
- * Ces règles sont dupliquées dans la fonction SQL place_order() : en mode
- * Supabase, c'est le serveur qui fait foi ; ce fichier sert à l'affichage
- * (panier) et au mode démonstration.
- *
- * Expose : MCS.pricing.compute(lines, promo), MCS.pricing.toCents(dollars)
- */
+
 (function () {
   'use strict';
   const MCS = (window.MCS = window.MCS || {});
