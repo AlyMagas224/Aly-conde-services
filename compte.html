@@ -48,6 +48,35 @@
             </div>
             <p class="form-message" id="login-message" role="alert"></p>
             <button type="submit" class="btn btn-primary btn-block">Se connecter</button>
+            <p class="auth-forgot"><button type="button" class="link-btn" id="btn-forgot">Mot de passe oublié ?</button></p>
+          </form>
+
+          <!-- Mot de passe oublié : envoi du lien de réinitialisation -->
+          <form id="form-forgot" hidden novalidate>
+            <p class="auth-intro">Saisissez le courriel de votre compte : nous vous enverrons un lien pour choisir un nouveau mot de passe.</p>
+            <div class="field">
+              <label for="forgot-email">Courriel</label>
+              <input type="email" id="forgot-email" autocomplete="email">
+            </div>
+            <p class="form-message" id="forgot-message" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">Envoyer le lien</button>
+            <p class="auth-forgot"><button type="button" class="link-btn" id="btn-back-login">Retour à la connexion</button></p>
+          </form>
+
+          <!-- Nouveau mot de passe : affiché après un clic sur le lien reçu par courriel -->
+          <form id="form-reset" hidden novalidate>
+            <p class="auth-intro">Choisissez un nouveau mot de passe pour votre compte.</p>
+            <div class="field">
+              <label for="reset-password">Nouveau mot de passe</label>
+              <input type="password" id="reset-password" autocomplete="new-password">
+              <small>6 caractères minimum</small>
+            </div>
+            <div class="field">
+              <label for="reset-confirm">Confirmer le mot de passe</label>
+              <input type="password" id="reset-confirm" autocomplete="new-password">
+            </div>
+            <p class="form-message" id="reset-message" role="alert"></p>
+            <button type="submit" class="btn btn-primary btn-block">Enregistrer le mot de passe</button>
           </form>
 
           <form id="form-signup" hidden novalidate>
@@ -105,15 +134,15 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
+  <!-- Scripts communs, puis script propre à la page -->
   <script src="js/config.js"></script>
-<script src="js/catalogue.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/pricing.js"></script>
-<script src="js/data.js"></script>
-<script src="js/cart.js"></script>
-<script src="js/components.js"></script>
-<script src="js/layout.js"></script>
-<script src="js/pages/account.js"></script>
-</body>
+  <script src="js/catalogue.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/account.js"></script>
 </body>
 </html>
