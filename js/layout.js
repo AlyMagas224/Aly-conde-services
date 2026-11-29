@@ -1,13 +1,4 @@
-/**
- * layout.js — Structure commune à toutes les pages : en-tête (logo, navigation,
- * compte, panier) et pied de page. Fournit aussi MCS.boot(), le point de
- * départ de chaque page.
- *
- * Utilisation dans une page :
- *     MCS.boot(async (user) => { ...code de la page... });
- * boot() attend le DOM, dessine l'en-tête et le pied de page, initialise les
- * données, charge l'utilisateur connecté, puis exécute la fonction de la page.
- */
+
 (function () {
   'use strict';
   const MCS = (window.MCS = window.MCS || {});
