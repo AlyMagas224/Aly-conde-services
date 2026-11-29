@@ -1,15 +1,4 @@
-/**
- *
- *   • local    : tout est enregistré dans le navigateur (localStorage).
- *                Utilisé quand SUPABASE_URL / SUPABASE_ANON_KEY sont vides.
- *   • supabase : base de données, authentification et fonctions SQL Supabase.
- *
- * Les deux adaptateurs exposent EXACTEMENT les mêmes fonctions :
- *   getProducts, getUser, signUp, signIn, signOut, getFavorites, toggleFavorite,
- *   validatePromo, placeOrder, getOrders, sendContact
- *
- * Utilisation : await MCS.data.ready;  puis  await MCS.data.getProducts();
- */
+
 (function () {
   'use strict';
   const MCS = (window.MCS = window.MCS || {});
